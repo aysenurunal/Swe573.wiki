@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 
 **Project:** The Hive – Community-Oriented Service Exchange Platform  
-**Version:** 1.0  
+**Version:** 3.0  
 **Date:** 2025-11-09  
 **Prepared by:** The Hive Project Team  
 
