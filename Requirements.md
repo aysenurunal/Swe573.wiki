@@ -202,7 +202,157 @@ Key system capabilities:
 
 ---
 
+# Additional System Requirements – Community Moderation, Safety, and Content Ownership
+
+**Project:** The Hive – Community-Oriented Service Exchange Platform  
+**Date:** 2025-11-14 
+
+**Scope:**  
+This document extends the original Software Requirements Specification (SRS) by defining additional functional and non-functional requirements related to community interaction, user safety, moderation mechanisms, content ownership, and administrative enforcement.
+
+---
+
+## 3.2 Extended Functional Requirements
+
+---
+
+### 3.2.1 Community Forum (Public)
+
+FR60 The system shall provide a publicly accessible community forum visible to all registered users.
+
+FR61 Forum posts shall be organized into discussion threads.
+
+FR62 Users shall be able to create new forum threads.
+
+FR63 Users shall be able to reply to existing forum threads.
+
+FR64 Forum content shall be accessible independently of service handshakes.
+
+FR65 The system shall display the author, timestamp, and content for each forum post.
+
+FR66 Banned users shall not be able to create or reply to forum posts.
+
+---
+
+### 3.2.2 User Blocking
+
+FR67 The system shall allow users to block other users.
+
+FR68 When User A blocks User B, messaging between User A and User B shall be disabled.
+
+FR69 Blocked users shall not be able to initiate new messages to the blocking user.
+
+FR70 Existing message history shall remain visible to the blocking user.
+
+FR71 Blocking shall not remove service history or TimeBank transaction records.
+
+FR72 Blocking shall not affect public forum visibility unless actioned by an administrator.
+
+---
+
+### 3.2.3 User Reporting
+
+FR73 The system shall allow users to report other users to administrators.
+
+FR74 Reports shall include a selectable reason and an optional free-text explanation.
+
+FR75 Reports may be submitted from user profiles, private messages, or forum posts.
+
+FR76 The system shall store reports with reporter ID, reported user ID, timestamp, and report reason.
+
+FR77 Reporting a user shall not automatically block the reported user.
+
+---
+
+### 3.2.4 Administrative Moderation & Enforcement
+
+FR78 The system shall support an Admin user role distinct from standard users.
+
+FR79 Admin users shall be able to view all submitted user reports.
+
+FR80 Admins shall be able to ban user accounts.
+
+FR81 Banned users shall be prevented from logging into the system.
+
+FR82 Content created by banned users may be hidden but preserved for audit purposes.
+
+FR83 Admins shall be able to unban user accounts.
+
+FR84 All admin actions shall be logged with timestamp and admin identifier.
+
+FR85 Admins shall be able to suspend user visibility without permanently banning accounts.
+
+FR86 Admins shall be able to disable messaging privileges for specific users.
+
+---
+
+### 3.2.5 Content Ownership: Edit & Delete Permissions
+
+#### Forum Post Ownership
+
+FR87 The system shall allow users to edit their own forum posts.
+
+FR88 The system shall allow users to delete their own forum posts.
+
+FR89 Users shall not be able to edit or delete forum posts created by other users.
+
+FR90 Deleted forum posts shall be hidden from public view.
+
+FR91 Admin users shall retain the ability to remove any forum post regardless of ownership.
+
+---
+
+#### Offer and Need Ownership
+
+FR92 The system shall allow users to edit their own Offer posts.
+
+FR93 The system shall allow users to delete their own Offer posts.
+
+FR94 The system shall allow users to edit their own Need posts.
+
+FR95 The system shall allow users to delete their own Need posts.
+
+FR96 Users shall not be able to edit or delete Offers or Needs created by other users.
+
+FR97 Editing or deleting a post shall require authentication and ownership verification.
+
+FR98 Deleted Offers and Needs shall not appear in public listings or search results.
+
+FR99 Editing a post shall update the post’s last-modified timestamp.
+
+---
+
+#### Administrative Overrides
+
+FR100 Admin users shall be able to edit or delete any forum post, Offer, or Need.
+
+FR101 All admin content removal actions shall be logged with timestamp, content identifier, and admin identifier.
+
+FR102 Content removed by admins shall be preserved internally for audit and legal compliance when required.
+
+---
+
+## 3.4 Additional Non-Functional Requirements
+
+| Category        | Requirement |
+|-----------------|-------------|
+| Moderation      | All moderation and enforcement actions shall be auditable. |
+| Security        | Only Admin users shall have access to banning and moderation controls. |
+| Privacy         | Reporter identity shall not be disclosed to reported users. |
+| Reliability     | Blocking and banning rules shall be enforced consistently across messaging, forum, and service modules. |
+| Maintainability | Moderation and ownership controls shall be implemented as modular components. |
+| Usability       | Blocking, reporting, editing, and deletion actions shall require no more than two user interactions. |
+
+---
+
 ## 4. Appendices
+
+- Blocking is a **user-level safety mechanism**, not a punitive action.
+- Reporting serves as an **escalation mechanism** to administrators.
+- Content ownership determines edit and delete permissions for users.
+- Administrative authority overrides ownership when moderation or legal compliance is required.
+- Community forum participation is independent from service exchange workflows.
+
 
 ### 4.1 Glossary
 All terminology matches Section 1.3.
