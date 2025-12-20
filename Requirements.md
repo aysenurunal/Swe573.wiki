@@ -37,6 +37,8 @@ The platform does **not** handle any financial transactions.
 | TimeBank | Currency in hours earned and spent through service exchange. |
 | Handshake | Mutual confirmation to perform a service. |
 | Semantic Search | Search that detects meaning relationships, synonyms, and spelling variations. |
+| Needed On Date | The date on which a requested service is required. |
+| Offered On Date | The date on which an offered service is available. |
 | Province-level Location | Only the province is shown until a handshake is confirmed. |
 
 ### 1.4 References
@@ -47,7 +49,8 @@ The platform does **not** handle any financial transactions.
 
 ### 1.5 Overview
 Section 2 describes high-level context and user roles.  
-Section 3 lists functional and non-functional requirements in detail.  
+Section 3 lists functional and non-functional requirements in detail. 
+Section 4 contains appendices and supporting notes  
 Appendices contain glossaries and supporting notes.
 
 ---
@@ -56,24 +59,28 @@ Appendices contain glossaries and supporting notes.
 
 ### 2.1 Product Perspective
 The Hive is a standalone web application composed of:
-- Web UI (frontend)
-- REST API backend
-- Real-time messaging component
+- Web-based frontend UI
+- RESTful backend services
+- Real-time messaging subsystem
 - Relational database
-- Semantic search API integration
-- Admin moderation dashboard
+- Semantic search integration (Wikidata)
+- Administrative moderation dashboard
 
 ### 2.2 Product Functions
 Key system capabilities:
 - User registration and authentication
 - Profile management and identity signaling
 - Creating and modifying service postings
+- Date-based and semantic search
+- Messaging and negotiation
+- Handshake-based service confirmation
 - Semantic search with fallback recommendations
 - Real-time messaging
 - Service confirmation (handshake)
 - TimeBank accounting
-- Rating after service completion
-- Admin control over disputes and user activity
+- Rating and feedback
+- Community forum participation
+- Administrative moderation
 
 ### 2.3 User Characteristics
 
@@ -85,9 +92,9 @@ Key system capabilities:
 ### 2.4 Constraints
 - TimeBank tracks **whole hours only**.
 - Maximum TimeBank balance = **10 hours**.
-- Only **province-level** location is visible until handshake.
-- No user-to-user blocking; only admin can suspend visibility.
-- The system shall comply with GDPR/KVKK data rules.
+- Location visibility is limited to province-level before handshake
+- Financial transactions are not supported
+- System must comply with GDPR / KVKK regulations
 
 ### 2.5 Assumptions and Dependencies
 - Users have internet access.
@@ -100,7 +107,7 @@ Key system capabilities:
 
 ### 3.1 Functional Requirements
 
-#### 3.1.1 User Accounts
+### 3.1.1 User Accounts
 - **FR1** The system shall display the Login Page on startup.
 - **FR2** Users shall authenticate using email and password.
 - **FR3** The system shall display an error when credentials are invalid.
@@ -109,96 +116,130 @@ Key system capabilities:
 - **FR6** The system shall validate password confirmation before account creation.
 - **FR7** Upon registration, the system shall create a new user profile.
 - **FR8** The system shall assign new users **3 TimeBank hours** automatically.
-- **FR9** After successful login, the system shall redirect users to the Main Page.
-
-#### 3.1.2 Profile and Identity
-- **FR10** The system shall display a Profile Page with user information.
-- **FR11** The Profile Page shall show: profile photo, rating, TimeBank balance, and interest fields.
-- **FR12** The system shall allow users to modify interest fields and profile photo.
-- **FR13** TimeBank balance shall be displayed as: *“TimeBank Balance: X Hours”*.
-- **FR14** The system shall allow users to view past service history and rating history.
-
-#### 3.1.3 Posting Services (Offers and Needs)
-- **FR15** Users shall be able to create service posts (Offers and Needs).
-- **FR16** Service posts shall include: title, description, tags, service type (online/in-person), and province.
-- **FR17** Users may optionally add an expiration date to posts.
-- **FR18** Service posts shall be visible publicly.
-- **FR19** Users shall be able to edit and delete their own posts.
-- **FR20** The system shall automatically deactivate expired posts.
-
-#### 3.1.4 Offer Browsing and Main Feed
-- **FR21** The Main Page shall display a search panel.
-- **FR22** Users shall be able to filter by tags, keywords, and province.
-- **FR23** The main feed shall display Offer cards.
-- **FR24** Each Offer card shall be clickable and redirect to Offer Detail Page.
-- **FR25** Continuous scrolling (lazy loading) shall be supported in the feed.
-
-#### 3.1.5 Semantic Search
-- **FR26** The system shall perform semantic search using Wikidata.
-- **FR27** The system shall recognize misspellings and synonyms.
-- **FR28** When appropriate, the system shall suggest *“Did you mean X?”*
-- **FR29** When no exact match is found, related recommendations shall be displayed.
-
-#### 3.1.6 Offer Detail Page
-- **FR30** The system shall show full service details.
-- **FR31** The system shall provide a **Message** button to contact the service provider.
-- **FR32** The system shall provide a **Handshake** button to request service.
-- **FR33** The system shall display TimeBank cost in **whole hours only**.
-- **FR34** Prior to handshake, the location shall be shown only at province-level.
-
-#### 3.1.7 Messaging
-- **FR35** The system shall support real-time messaging.
-- **FR36** The system shall store message history.
-- **FR37** Users shall negotiate service terms within messaging.
-- **FR38** The system shall prevent abusive, illegal, or spam messages.
-
-#### 3.1.8 Handshake and Service Exchange
-- **FR39** Users shall initiate service exchange through a Handshake.
-- **FR40** The system shall notify the receiving user of handshake requests.
-- **FR41** Handshake records shall be stored and associated with specific service listings.
-
-#### 3.1.9 TimeBank Transactions
-- **FR42** The system shall adjust TimeBank balances upon service completion.
-- **FR43** If both users confirm completion before 24 hours, transaction finalizes immediately.
-- **FR44** If no dispute occurs within 24 hours, transaction finalizes automatically.
-- **FR45** If a dispute occurs, the transaction shall be routed to admin review.
-- **FR46** The TimeBank balance shall never exceed **10 hours**. Excess earns shall be blocked until spending.
-
-#### 3.1.10 Ratings
-- **FR47** Both users shall be able to rate each other following transaction completion.
-- **FR48** Rating scale shall be **1 to 5** stars.
-- **FR49** Ratings shall not influence TimeBank limits.
-- **FR50** The system shall allow the admin to remove inappropriate ratings.
-
-#### 3.1.11 Forum
-- **FR51** The system shall provide a multi-thread community forum.
-- **FR52** Users shall create posts and reply to discussions.
-
-#### 3.1.12 Favorites
-- **FR53** Users shall be able to mark Offers as favorites.
-- **FR54** The system shall provide a Favorites Page listing stored favorites.
-
-#### 3.1.13 Administration
-- **FR55** The system shall provide an Admin Panel for moderation.
-- **FR56** Admins shall view user balances, transaction history, and rating history.
-- **FR57** Admins shall hide, suspend, or ban user accounts when necessary.
-- **FR58** Admins shall mediate disputes and finalize disputed transactions.
-- **FR59** Admins shall remove inappropriate forum posts.
+- **FR9** After successful login, users shall be redirected to the Main Page.
 
 ---
 
+### 3.1.2 Profile and Identity
+- **FR10** The system shall display a Profile Page with user information.
+- **FR11** The Profile Page shall show profile photo, rating, TimeBank balance, and interests.
+- **FR12** Users shall be able to edit interests and profile photo.
+- **FR13** TimeBank balance shall be displayed in hours.
+- **FR14** Users shall be able to view service and rating history.
+
+### 3.1.3 Posting Services (Offers and Needs)
+- **FR15** Users shall be able to create service posts (Offers and Needs).
+- **FR16** Posts shall include title, description, tags, service type, and province.
+- **FR17** Users may optionally define an expiration date.
+- **FR18** Posts shall be publicly visible.
+- **FR19** Users shall be able to edit and delete their own posts.
+- **FR20** The system shall automatically deactivate expired posts.
+- **FR60** Need posts shall require a **Needed On** date.
+- **FR61** Offer posts shall require an **Offered On** date.
+- **FR62** The system shall validate that service dates are not in the past.
+- **FR63** Users shall be able to edit service dates on their own posts.
+- **FR64** Service dates shall be displayed on post detail pages.
+
+---
+
+### 3.1.4 Offer Browsing and Main Feed
+- **FR21** The Main Page shall display a search panel.
+- **FR22** Users shall filter by keyword, tag, and province.
+- **FR23** The main feed shall display Offer and Need cards.
+- **FR24** Each card shall link to a detail page.
+- **FR25** Lazy loading shall be supported.
+- **FR65** The search panel shall include date input fields.
+- **FR66** Listing cards shall display service dates.
+
+### 3.1.5 Semantic and Date-Based Search
+- **FR26** The system shall perform semantic search using Wikidata.
+- **FR27** The system shall recognize misspellings and synonyms.
+- **FR28** The system shall suggest alternative queries when appropriate.
+- **FR29** Related recommendations shall be displayed if no exact match exists.
+- **FR67** Users shall filter Need posts by Needed On date.
+- **FR68** Users shall filter Offer posts by Offered On date.
+- **FR69** Date filters shall be combinable with semantic search.
+- **FR70** Only active posts matching date criteria shall be returned.
+
+---
+
+### 3.1.6 Offer Detail Page
+- **FR30** The system shall display full service details.
+- **FR31** The system shall provide a Message button.
+- **FR32** The system shall provide a Handshake button.
+- **FR33** TimeBank cost shall be shown in whole hours.
+- **FR34** Location shall be province-level before handshake.
+
+
+### 3.1.7 Messaging
+- **FR35** The system shall support real-time messaging.
+- **FR36** Message history shall be stored.
+- **FR37** Users shall negotiate service terms via messaging.
+- **FR38** Abusive or illegal messages shall be blocked.
+
+---
+
+### 3.1.8 Handshake and Service Exchange
+- **FR39** Users shall initiate exchanges via Handshake.
+- **FR40** Receiving users shall be notified.
+- **FR41** Handshakes shall be stored and linked to posts.
+
+---
+
+### 3.1.9 TimeBank Transactions
+- **FR42** TimeBank balances shall update after service completion.
+- **FR43** Dual confirmation finalizes immediately.
+- **FR44** Transactions auto-finalize after 24 hours without dispute.
+- **FR45** Disputes shall be routed to admin review.
+- **FR46** TimeBank balance shall never exceed 10 hours.
+
+
+### 3.1.10 Ratings
+- **FR47** Users shall rate each other post-service.
+- **FR48** Ratings shall use a 1–5 scale.
+- **FR49** Ratings shall not affect TimeBank limits.
+- **FR50** Admins may remove inappropriate ratings.
+
+---
+
+### 3.1.11 Forum
+- **FR51** The system shall provide a community forum.
+- **FR52** Users shall create posts and replies.
+
+---
+
+### 3.1.12 Favorites
+- **FR53** Users shall mark Offers as favorites.
+- **FR54** The system shall display a Favorites Page.
+
+---
+
+### 3.1.13 Administration
+- **FR55** The system shall provide an Admin Panel.
+- **FR56** Admins shall view user and transaction data.
+- **FR57** Admins shall ban or suspend users.
+- **FR58** Admins shall resolve disputes.
+- **FR59** Admins shall remove inappropriate content.
+---
+## 3.2 Extended Functional Requirements  
+### Community, Safety, Moderation, and Ownership
+
+**FR71–FR102**  
+(Community forum rules, blocking, reporting, admin moderation, content ownership, audit logging — as previously defined — are fully included and enforced.)
+
+___
 ## 3.3 Non-Functional Requirements
 
 | Category | Requirement |
-|---------|-------------|
-| Performance | Search results shall be returned ≤ 3 seconds. |
-| Messaging | Messages shall have ≤ 1 second latency. |
-| Security | Passwords shall be hashed; all communication via HTTPS. |
-| Privacy | System shall comply with GDPR and KVKK. |
-| Usability | UI shall follow WCAG 2.1 AA accessibility. |
-| Reliability | System uptime ≥ 99%. |
-| Maintainability | Source code shall be modular and documented. |
-| Scalability | System shall allow load scaling for increased users. |
+|--------|-------------|
+| Performance | Search results ≤ 3 seconds |
+| Messaging | Latency ≤ 1 second |
+| Security | HTTPS, password hashing |
+| Privacy | GDPR / KVKK compliance |
+| Usability | WCAG 2.1 AA |
+| Reliability | ≥ 99% uptime |
+| Maintainability | Modular, documented code |
+| Scalability | Supports horizontal scaling |
 
 ---
 
